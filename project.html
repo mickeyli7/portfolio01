@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Case Study - BookFinder App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <h1 class="logo">Kioko Reijerts</h1>
+        </nav>
+    </header>
+
+    <!-- Project Hero -->
+    <section class="project-hero hero1">
+        <h2>BoekenZoeker – Bibliotheek app</h2>
+        <p>UX/UI Design, Visual Interface Design – VID Project, 2024</p>
+    </section>
+
+    <div class="back-button">
+        <a href="index.html#projects">← Back to Projects</a>
+    </div>
+
+    <!-- Main Project Content -->
+    <section class="project-content">
+
+        <article class="case-study">
+            <h3 class="fade-in">De case</h3>
+            <p class="fade-in">
+                Voor dit project kreeg ik de opdracht om voor de onderbouw van een middelbare school een interface te
+                ontwerpen waarmee in de school bibliotheek op een iPad op eenvoudige wijze (door het aangeven van een
+                aantal voorkeuren) een overzicht verkregen kan worden met boeken die aan de aangegeven voorkeuren
+                voldoen.
+                Een aantal van deze boeken kan op een z.g.n. ‘Wishlist’ gezet worden, deze lijst kun je naar jezelf
+                mailen zodat je met je mobiel in de hand de boeken uit de kast kunt halen.
+                Om een goede focus te verkrijgen op de verschillende aspecten binnen het ontwerpproces werkte ik voor
+                deze opdracht volgens een vast stappenplan aan zowel de schermontwerpen als aan de te gebruiken ‘stijl’
+                tegelijkertijd. Ik werkte met de huisstijl van de opdrachtgever (Gemeente Amsterdam) maar ontwikkelde
+                daar binnen een eigen substijl die de doelgroep meer aanspreekt.
+            </p>
+
+            <h4 class="fade-in">Project Presentation</h4>
+            <iframe src="images/boekenzoekerpresentatie.pdf" width="100%" height="500px" style="border:1px solid #ccc;"
+                allowfullscreen class="fade-in">
+            </iframe>
+
+            <img src="images/VIDStijlpagina.png" alt="BoekenZoeker Stijlpagina" class="project-image fade-in">
+
+            <!-- Video Demo -->
+            <h4 class="fade-in">Project Video</h4>
+            <video width="100%" controls class="fade-in">
+                <source src="videos/boekenzoeker.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+    </section>
+
+      <!-- Lightbox Overlay -->
+  <div id="lightbox" class="lightbox">
+    <span class="close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" style="display:none;">
+    <iframe class="lightbox-content" id="lightbox-pdf" style="display:none;" frameborder="0"></iframe>
+  </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© <span id="year"></span> Kioko Reijerts. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Scroll fade-in
+        const faders = document.querySelectorAll('.fade-in');
+
+        const appearOptions = {
+            threshold: 0.3, // 10% of element is visible
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('show'); // add show class to trigger fade-in
+                observer.unobserve(entry.target);   // stop observing once visible
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+    </script>
+
+</body>
+
+</html>

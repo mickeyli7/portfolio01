@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Case Study - Product Posters</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">Kioko Reijerts</h1>
+    </nav>
+  </header>
+
+  <!-- Project Hero -->
+  <section class="project-hero hero2">
+    <h2>Product Posters – Branding & Design</h2>
+    <p>Visual Design, Graphic Design – College Project, 2024</p>
+  </section>
+
+  <div class="back-button">
+    <a href="index.html#projects">← Back to Projects</a>
+  </div>
+
+  <!-- Main Project Content -->
+  <section class="project-content">
+    <article class="case-study">
+      <h3 class="fade-in" data-delay="0">Het Concept</h3>
+      <p class="fade-in" data-delay="100">
+        In dit project hebben we als team van drie studenten een interactief product ontworpen om de gebruikerservaring
+        bij de kaartverkoopmachines van de NS te verbeteren. Het doel was om te onderzoeken waar gebruikers problemen of
+        frustraties ervaarden en om met oplossingen te komen die de gebruiksvriendelijkheid verhogen.
+      </p>
+      <h3 class="fade-in" data-delay="0">Onderzoek & Analyse</h3>
+      <p class="fade-in" data-delay="100">
+        We hebben uitgebreid onderzoek gedaan naar de huidige situatie van de ticketmachines:
+        <li>Desk research naar bestaande systemen en problemen</li>
+        <li>User journeys om te begrijpen hoe reizigers door het proces gaan</li>
+        <li>Interviews met daadwerkelijke gebruikers</li>
+        <li>Creatieve technieken zoals bloemassociaties om behoeften en pijnpunten in kaart te brengen</li>
+      </p>
+      <pclass="fade-in" data-delay="100">Daarnaast hebben we methodes gebruikt zoals:</p>
+        <li>Programma van Eisen om onze eisen te structureren</li>
+        <li>MoSCoW-methode voor prioritering van features</li>
+        <li>Peer feedback om ideeën te toetsen </li>
+        </p>
+        <pclass="fade-in" data-delay="100">Op basis van ons onderzoek hebben we een concept ontwikkeld dat inspeelt op
+          de belangrijkste frustraties van
+          gebruikers. Het resultaat is een prototype van een vernieuwde ticketmachine-interface die intuïtiever,
+          overzichtelijker en toegankelijker is.
+          </p>
+
+          <h4 class="fade-in" data-delay="200">Product Posters</h4>
+          <div class="posters">
+            <img src="images/rustindedrukte.png" alt="Product Poster 1" class="project-image fade-in" data-delay="300">
+            <img src="images/calmcabinproduct.png" alt="Product Poster 2" class="project-image fade-in"
+              data-delay="400">
+          </div>
+
+          <h4 class="fade-in" data-delay="500">Product Biography (PDF)</h4>
+          <iframe src="images/Productbiografie- Team 5- Klas Narcis.pdf" class="fade-in" data-delay="600"
+            style="border:1px solid #ccc; border-radius:8px;" allowfullscreen>
+          </iframe>
+    </article>
+  </section>
+
+  <!-- Lightbox Overlay -->
+  <div id="lightbox" class="lightbox">
+    <span class="close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" style="display:none;">
+    <iframe class="lightbox-content" id="lightbox-pdf" style="display:none;" frameborder="0"></iframe>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© <span id="year"></span> Kioko Reijerts. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Fade-in on scroll with staggered delay
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const delay = entry.target.dataset.delay || 0;
+        setTimeout(() => entry.target.classList.add('show'), delay);
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+    faders.forEach(fader => appearOnScroll.observe(fader));
+
+    // Lightbox functionality
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxPdf = document.getElementById('lightbox-pdf');
+    const posters = document.querySelectorAll('.posters .project-image');
+    const pdfs = document.querySelectorAll('.project-content iframe');
+    const closeBtn = document.querySelector('.lightbox .close');
+
+    posters.forEach(poster => {
+      poster.addEventListener('click', () => {
+        lightbox.style.display = "flex";
+        lightboxImg.src = poster.src;
+        lightboxImg.style.display = "block";
+        lightboxPdf.style.display = "none";
+      });
+    });
+
+    pdfs.forEach(pdf => {
+      pdf.addEventListener('click', e => {
+        e.preventDefault();
+        lightbox.style.display = "flex";
+        lightboxPdf.src = pdf.src;
+        lightboxPdf.style.display = "block";
+        lightboxImg.style.display = "none";
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      lightbox.style.display = "none";
+      lightboxPdf.src = "";
+    });
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) {
+        lightbox.style.display = "none";
+        lightboxPdf.src = "";
+      }
+    });
+  </script>
+</body>
+
+</html>

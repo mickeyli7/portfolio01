@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Case Study - Video & PDF Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">Kioko Reijerts</h1>
+    </nav>
+  </header>
+
+  <!-- Project Hero -->
+  <section class="project-hero hero3">
+    <h2>Project Title – Concept Video</h2>
+    <p>UX/UI & Visual Design – College Project, 2024</p>
+  </section>
+
+  <div class="back-button">
+    <a href="index.html#projects">← Back to Projects</a>
+  </div>
+
+  <!-- Main Project Content -->
+  <section class="project-content">
+    <article class="case-study">
+      <h3 class="fade-in" data-delay="0">De Case</h3>
+      <p class="fade-in" data-delay="100">
+        In dit project hebben we een interactieve matching website ontwikkeld waarbij gebruikers content konden
+        filteren, sorteren en selecteren. De website maakt gebruik van een API en slaat gebruikersdata op in een
+        database.
+      </p>
+      <h3 class="fade-in" data-delay="0">Mijn rol & bijdrage</h3>
+      <p class="fade-in" data-delay="100">
+        Ik vervulde een flexibele rol binnen het team, waarbij ik me aanpaste aan de behoeften van het moment. Zo nam ik
+        verantwoordelijkheid voor de filterpagina, het functioneel maken van de zoekbalk, het aanvullen van de homepage
+        en het stylen van herbruikbare componenten zoals meetcards.
+      </p>
+      <h3 class="fade-in" data-delay="0">Leerpunten</h3>
+      <p class="fade-in" data-delay="100">
+        Door dit project heb ik mijn vaardigheden in teamwork, front-end ontwikkeling, herbruikbaar componentdesign en
+        aanpassingsvermogen versterkt.
+      </p>
+
+
+      <h4 class="fade-in" data-delay="200">Project Documentation (PDF)</h4>
+      <iframe src="images/DR_Kioko_reijerts (1).pdf" class="fade-in" data-delay="300"
+        style="border:1px solid #ccc; border-radius:8px; width:100%; max-width:900px; height:600px;" allowfullscreen>
+      </iframe>
+
+      <h4 class="fade-in" data-delay="400">Project Video</h4>
+      <video class="fade-in" data-delay="500" width="100%" controls>
+        <source src="videos/SCREEN TRAVELLINK (1).mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </article>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© <span id="year"></span> Kioko Reijerts. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Fade-in on scroll
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const delay = entry.target.dataset.delay || 0;
+        setTimeout(() => entry.target.classList.add('show'), delay);
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+    faders.forEach(fader => appearOnScroll.observe(fader));
+  </script>
+</body>
+
+</html>
